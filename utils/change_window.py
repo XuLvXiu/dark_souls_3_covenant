@@ -4,7 +4,7 @@ import win32gui
 from log import log
 import time
 
-WUKONG_TITLE = "Sekiro"
+WUKONG_TITLE = "DARK SOULS III"
 # WUKONG_CLASS_NAME = "UnrealWindow"  # 也可以使用类名去寻找窗口 getWindowsWithClass
 
 

@@ -153,7 +153,7 @@ class ActionExecutor:
 
     def _press_mouse(self, button):
         """按下鼠标按钮并记录"""
-        # log.debug('press mouse: %s' % (button))
+        log.debug('press mouse: %s' % (button))
         if self.interrupt_event.is_set():
             return
         if button == "left":

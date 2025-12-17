@@ -22,6 +22,123 @@ actions:
 
     - ['delay', 20]
 
+
+  RETURN_TO_LAST_BONFIRE: &RETURN_TO_LAST_BONFIRE
+    - ['press', 'p']
+    - ['delay', 0.2]
+    - ['release', 'p']
+
+    - ['delay', 3]
+
+    - ['press', 'down']
+    - ['delay', 0.2]
+    - ['release', 'down']
+
+    - ['delay', 3]
+
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 10]
+
+
+  TRIPLE_ATTACK: &TRIPLE_ATTACK
+    - ['press_mouse', 'left']
+    - ['delay', 0.8]
+    - ['release_mouse', 'left']
+    - ['delay', 0.1]
+
+    - ['press_mouse', 'left']
+    - ['delay', 0.8]
+    - ['release_mouse', 'left']
+    - ['delay', 0.1]
+
+    - ['press_mouse', 'left']
+    - ['delay', 0.8]
+    - ['release_mouse', 'left']
+    - ['delay', 0.1]
+
+    - ['press_mouse', 'left']
+    - ['delay', 0.8]
+    - ['release_mouse', 'left']
+    - ['delay', 0.1]
+
+    - ['press_mouse', 'left']
+    - ['delay', 0.8]
+    - ['release_mouse', 'left']
+    - ['delay', 0.1]
+
+    - ['delay', 0.4]
+
+  COLLECT_ITEM: &COLLECT_ITEM
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 3]
+
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 3]
+
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 3]
+
+
+  LOCK: &LOCK
+    - ['press', 'q']
+    - ['delay', 0.1]
+    - ['release', 'q']
+
+  SUNLIGHT_MEDAL: 
+    - *RETURN_TO_LAST_BONFIRE
+
+    - ['press', 's']
+    - ['delay', 0.5]
+    - ['release', 's']
+
+    - *LOCK
+    - ['delay', 0.5]
+
+    - ['press', 'a']
+    - ['delay', 0.5]
+    - ['release', 'a']
+    - ['delay', 0.5]
+
+    - ['press', 'w']
+    - ['delay', 0.1]
+    - ['press', 'space']
+    - ['delay', 1.5]
+
+    - *LOCK
+    - ['delay', 1.3]
+
+    - ['release', 'space']
+    - *TRIPLE_ATTACK
+    - ['release', 'w']
+
+    - ['delay', 3]
+
+    - *COLLECT_ITEM
+
+    - ['delay', 0.2]
+
+    - *LOCK
+    - ['delay', 0.2]
+
+    - ['press', 'w']
+    - ['delay', 1]
+    - *TRIPLE_ATTACK
+    - ['release', 'w']
+
+    - ['delay', 11]
+
   EXP_1: 
     - *GUI_FUO
 

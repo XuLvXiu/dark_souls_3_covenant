@@ -35,15 +35,12 @@ def wait_for_game_window():
 
 # 动作结束时的回调函数
 def on_action_finished():
-    log.debug("动作执行完毕")
+    log.debug("action finished.")
 
 def main_loop(): 
     if not wait_for_game_window():
         log.debug("Failed to detect game window.")
         return
-
-    # 初始化动作执行器
-    executor = ActionExecutor('./config/actions_conf.yaml')
 
     while True: 
         log.info('main loop running')
@@ -55,7 +52,7 @@ def main_loop():
         '''
 
         # 执行动作
-        executor.take_action('EXP_1', action_finished_callback=on_action_finished)
+        executor.take_action('SUNLIGHT_MEDAL', action_finished_callback=on_action_finished)
 
         # 轮询检查是否在执行中
         while executor.is_running(): 
@@ -68,8 +65,9 @@ def main_loop():
 def on_press(key):
     print('on_press key: ', key)
     try:
-        if key == Key.esc: 
-            log.info('The user presses Esc in the game, will terminate.')
+        if key == Key.backspace: 
+            log.info('The user presses backspace in the game, will terminate.')
+            executor.interrupt_action()
             os._exit(0)
 
     except Exception as e:
@@ -81,7 +79,7 @@ def main():
 
     listener = Listener(on_press=on_press)
     listener.start()
-    log.info('keyboard listener setup. press Esc to exit')
+    log.info('keyboard listener setup. press backspace to exit')
 
     # Initialize camera
     grabscreen.init_camera(target_fps=6)
@@ -97,4 +95,7 @@ def main():
 
 
 if __name__ == '__main__':
+    # 初始化动作执行器
+    executor = ActionExecutor('./config/actions_conf.yaml')
+
     main()
