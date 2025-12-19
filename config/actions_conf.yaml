@@ -22,7 +22,6 @@ actions:
 
     - ['delay', 20]
 
-
   RETURN_TO_LAST_BONFIRE: &RETURN_TO_LAST_BONFIRE
     - ['press', 'p']
     - ['delay', 0.2]
@@ -35,6 +34,26 @@ actions:
     - ['release', 'down']
 
     - ['delay', 3]
+
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 10]
+
+
+  RETURN_TO_LAST_BONFIRE_QUICK: &RETURN_TO_LAST_BONFIRE_QUICK
+    - ['press', 'p']
+    - ['delay', 0.2]
+    - ['release', 'p']
+
+    - ['delay', 1]
+
+    - ['press', 'down']
+    - ['delay', 0.2]
+    - ['release', 'down']
+
+    - ['delay', 0.5]
 
     - ['press', 'e']
     - ['delay', 0.2]
@@ -90,6 +109,24 @@ actions:
 
     - ['delay', 3]
 
+  COLLECT_ITEM_QUICK: &COLLECT_ITEM_QUICK
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 1]
+
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 1]
+
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 1]
 
   LOCK: &LOCK
     - ['press', 'q']
@@ -138,6 +175,68 @@ actions:
     - ['release', 'w']
 
     - ['delay', 11]
+
+  VERTEBRA_SHACKLE: 
+    - *RETURN_TO_LAST_BONFIRE_QUICK
+
+    # go forward
+    - ['press', 'w']
+    - ['delay', 3]
+
+    - ['press', 'd']
+    - ['delay', 0.5]
+    - ['release', 'd']
+
+    - ['delay', 3]
+    - ['release', 'w']
+
+    # wait for the ball
+    - ['delay', 2]
+    
+    # go forward again
+    - ['press', 'w']
+    - ['delay', 1.5]
+    - ['release', 'w']
+
+
+    # turn right
+    - ['press', 'd']
+    - ['delay', 0.1]
+    - ['release', 'd']
+    - *LOCK
+
+    # go forward
+    - ['press', 'w']
+    - ['delay', 3.5]
+    - ['release', 'w']
+
+    # turn left
+    - ['press', 'a']
+    - ['delay', 0.1]
+    - ['release', 'a']
+    - *LOCK
+
+    # go forward
+    - ['press', 'w']
+    - ['delay', 3.7]
+    - ['release', 'w']
+
+    - ['delay', 1.5]
+    - *LOCK
+
+    - *TRIPLE_ATTACK
+    - ['delay', 1]
+    - *COLLECT_ITEM_QUICK
+
+    - ['delay', 0.5]
+    - *LOCK
+
+    - *TRIPLE_ATTACK
+    - ['delay', 1]
+    - *COLLECT_ITEM_QUICK
+
+    # wait for player death
+    - ['delay', 30]
 
   EXP_1: 
     - *GUI_FUO

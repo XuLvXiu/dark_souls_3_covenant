@@ -52,7 +52,8 @@ def main_loop():
         '''
 
         # 执行动作
-        executor.take_action('SUNLIGHT_MEDAL', action_finished_callback=on_action_finished)
+        # executor.take_action('SUNLIGHT_MEDAL', action_finished_callback=on_action_finished)
+        executor.take_action('VERTEBRA_SHACKLE', action_finished_callback=on_action_finished)
 
         # 轮询检查是否在执行中
         while executor.is_running(): 
