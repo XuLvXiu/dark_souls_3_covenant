@@ -128,6 +128,40 @@ actions:
 
     - ['delay', 1]
 
+  COLLECT_ITEM_QUICK_2: &COLLECT_ITEM_QUICK_2
+    - ['press', 'o']
+    - ['delay', 0.1]
+    - ['release', 'o']
+    - ['delay', 0.15]
+
+    - ['press', 'o']
+    - ['delay', 0.1]
+    - ['release', 'o']
+    - ['delay', 0.15]
+
+    - ['press', 'o']
+    - ['delay', 0.1]
+    - ['release', 'o']
+    - ['delay', 0.15]
+
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 0.5]
+
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 0.5]
+
+    - ['press', 'e']
+    - ['delay', 0.2]
+    - ['release', 'e']
+
+    - ['delay', 0.5]
+
   LOCK: &LOCK
     - ['press', 'q']
     - ['delay', 0.1]
@@ -237,6 +271,286 @@ actions:
 
     # wait for player death
     - ['delay', 30]
+
+  ATTACK_AND_COLLECT: &ATTACK_AND_COLLECT
+    - ['press_mouse', 'left']
+    - ['delay', 0.8]
+    - ['release_mouse', 'left']
+    - ['delay', 0.1]
+
+    - ['delay', 0.4]
+    - *COLLECT_ITEM_QUICK_2
+
+  DRINK_ESTUS_FLASK: &DRINK_ESTUS_FLASK
+    - ['press', 'esc']
+    - ['delay', 0.1]
+    - ['release', 'esc']
+    - ['delay', 1]
+
+    - ['press', 'right']
+    - ['delay', 0.1]
+    - ['release', 'right']
+    - ['delay', 0.5]
+
+    - ['press', 'e']
+    - ['delay', 0.1]
+    - ['release', 'e']
+    - ['delay', 0.5]
+
+    - ['press', 'e']
+    - ['delay', 0.1]
+    - ['release', 'e']
+    - ['delay', 0.5]
+
+    - ['press', 'e']
+    - ['delay', 0.1]
+    - ['release', 'e']
+    - ['delay', 0.5]
+
+    - ['delay', 2]
+
+
+  DRINK_ASHEN_ESTUS_FLASK: &DRINK_ASHEN_ESTUS_FLASK
+    - ['press', 'esc']
+    - ['delay', 0.1]
+    - ['release', 'esc']
+    - ['delay', 1]
+
+    - ['press', 'right']
+    - ['delay', 0.1]
+    - ['release', 'right']
+    - ['delay', 0.5]
+
+    - ['press', 'e']
+    - ['delay', 0.1]
+    - ['release', 'e']
+    - ['delay', 0.5]
+
+    - ['press', 'right']
+    - ['delay', 0.1]
+    - ['release', 'right']
+    - ['delay', 0.5]
+
+    - ['press', 'e']
+    - ['delay', 0.1]
+    - ['release', 'e']
+    - ['delay', 0.5]
+
+    - ['press', 'e']
+    - ['delay', 0.1]
+    - ['release', 'e']
+    - ['delay', 0.5]
+
+    - ['delay', 2]
+
+
+  PROOF_OF_A_CONCORD_KEPT: 
+    - ['press', 'o']
+    - ['delay', 0.1]
+    - ['release', 'o']
+    - ['delay', 0.1]
+
+    - ['press', 'o']
+    - ['delay', 0.1]
+    - ['release', 'o']
+    - ['delay', 0.1]
+
+    - ['press', 'o']
+    - ['delay', 0.1]
+    - ['release', 'o']
+    - ['delay', 0.1]
+
+    - ['press', 'o']
+    - ['delay', 0.1]
+    - ['release', 'o']
+    - ['delay', 0.1]
+
+    - *RETURN_TO_LAST_BONFIRE_QUICK
+
+    - ['delay', 4]
+
+    # turn left a little
+    - ['press', 'a']
+    - ['delay', 0.2]
+    - ['release', 'a']
+
+    # go forward
+    - ['press', 'w']
+    - ['delay', 7]
+    - ['release', 'w']
+
+    # go backward
+    - ['press', 's']
+    - ['delay', 0.1]
+    - ['release', 's']
+    - *LOCK
+    - ['delay', 1]
+
+    - ['press', 'w']
+    - ['delay', 0.5]
+
+    - ['press', 'd']
+    - ['delay', 0.5]
+    - ['release', 'd']
+
+    - ['delay', 7.5]
+    - ['release', 'w']
+
+    # turn back
+    - ['press', 's']
+    - ['delay', 0.1]
+    - ['release', 's']
+    - *LOCK
+    - ['delay', 1]
+
+    # correct view
+    - ['press', 'a']
+    - ['delay', 0.6]
+    - ['release', 'a']
+    - ['press', 'w']
+    - ['press', 'd']
+    - ['delay', 0.2]
+    - ['release', 'd']
+    - ['release', 'w']
+    - ['delay', 0.5]
+
+    # wait for enemy-1 coming
+    - ['delay', 16]
+
+    - ['delay', 6]
+
+    - *LOCK
+
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+
+    # drink
+    - *DRINK_ESTUS_FLASK
+    - *DRINK_ASHEN_ESTUS_FLASK
+
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+
+    # drink
+    - *DRINK_ESTUS_FLASK
+    - *DRINK_ASHEN_ESTUS_FLASK
+
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+
+    # drink
+    - *DRINK_ESTUS_FLASK
+    - *DRINK_ASHEN_ESTUS_FLASK
+
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+    - *ATTACK_AND_COLLECT
+    - *LOCK
+
+    - ['delay', 1]
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
+    - ['press', 'w']
+    - ['delay', 0.2]
+    - ['release', 'w']
+    - *COLLECT_ITEM_QUICK_2
+
 
   EXP_1: 
     - *GUI_FUO
