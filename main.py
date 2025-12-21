@@ -56,10 +56,10 @@ def main_loop():
         # executor.take_action('SUNLIGHT_MEDAL', action_finished_callback=on_action_finished)
 
         # 枷锁脊椎骨--卡萨斯的地下墓地--雷电战斧
-        # executor.take_action('VERTEBRA_SHACKLE', action_finished_callback=on_action_finished)
+        executor.take_action('VERTEBRA_SHACKLE', action_finished_callback=on_action_finished)
 
         # 约定之证--亚诺尔隆德银骑士--混沌火球弹
-        executor.take_action('PROOF_OF_A_CONCORD_KEPT', action_finished_callback=on_action_finished)
+        # executor.take_action('PROOF_OF_A_CONCORD_KEPT', action_finished_callback=on_action_finished)
 
         # 轮询检查是否在执行中
         while executor.is_running(): 
